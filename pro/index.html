@@ -11,55 +11,176 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@350;400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
 <style>
-  :root{--bg:#fbfaf7;--card:#fff;--ink:#2e2a22;--sub:#7d7466;--line:#eae4d9;--accent:#9a6b2a;}
+  :root{
+    --bg:#fbfaf7; --card:#ffffff; --ink:#2e2a22; --sub:#7d7466;
+    --line:#eae4d9; --accent:#9a6b2a; --accent-deep:#6f4d1e; --accent-soft:#f5eddd;
+  }
   @media (prefers-color-scheme: dark){
-    :root{--bg:#16130e;--card:#1f1a12;--ink:#ece5d8;--sub:#a3987f;--line:#322b1f;--accent:#d8ac5e;}
+    :root{
+      --bg:#16130e; --card:#1f1a12; --ink:#ece5d8; --sub:#a3987f;
+      --line:#322b1f; --accent:#d8ac5e; --accent-deep:#ecc887; --accent-soft:#2b2416;
+    }
   }
   *{box-sizing:border-box;margin:0;padding:0;}
-  body{background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;
-    font-weight:350;line-height:1.7;-webkit-font-smoothing:antialiased;}
-  .wrap{max-width:680px;margin:0 auto;padding:2.6rem 1.3rem 4rem;}
-  h1{font-family:"Noto Serif TC",serif;font-weight:900;font-size:1.7rem;letter-spacing:.04em;}
-  .sub{color:var(--sub);font-size:.88rem;margin-top:.4rem;}
-  h2{font-family:"Noto Serif TC",serif;font-weight:700;font-size:1.05rem;letter-spacing:.1em;
-    color:var(--sub);margin:2rem 0 .7rem;}
-  a.row{
-    display:flex;justify-content:space-between;align-items:baseline;gap:1rem;
-    background:var(--card);border:1px solid var(--line);border-radius:6px;
-    padding:.85rem 1.05rem;margin-bottom:.55rem;text-decoration:none;color:inherit;
-    transition:border-color .15s;
+  body{
+    background:
+      radial-gradient(120% 50% at 50% 0%, rgba(255,255,255,.65), transparent 55%),
+      linear-gradient(180deg, #f7f3ea 0%, var(--bg) 22%, #f3eee3 100%);
+    background-attachment:fixed;
+    color:var(--ink);
+    font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;
+    font-weight:350; line-height:1.7; -webkit-font-smoothing:antialiased;
   }
-  a.row:hover{border-color:var(--accent);}
-  a.row strong{font-weight:500;font-size:.96rem;}
-  a.row span{color:var(--sub);font-size:.78rem;white-space:nowrap;}
-  .back{color:var(--accent);text-decoration:none;font-size:.86rem;letter-spacing:.08em;}
-  footer{margin-top:2.4rem;padding-top:1rem;border-top:1px solid var(--line);color:var(--sub);font-size:.78rem;}
+  @media (prefers-color-scheme: dark){
+    body{background:
+      radial-gradient(120% 50% at 50% 0%, rgba(255,246,225,.05), transparent 55%),
+      linear-gradient(180deg, #1a160f 0%, var(--bg) 22%, #131009 100%);
+      background-attachment:fixed;}
+  }
+  .wrap{max-width:720px;margin:0 auto;padding:2.8rem 1.3rem 4rem;}
+
+  /* ── Header ── */
+  .kicker{
+    font-size:.74rem; letter-spacing:.44em; text-indent:.44em;
+    color:var(--accent); font-weight:500;
+  }
+  h1{
+    font-family:"Noto Serif TC",serif; font-weight:900;
+    font-size:clamp(1.7rem, 5vw, 2.2rem); letter-spacing:.04em; margin-top:.5rem;
+  }
+  .rule{width:3rem; height:3px; background:var(--accent); border-radius:2px; margin:1rem 0 .8rem;}
+  .lead{color:var(--sub); font-size:.88rem; max-width:34em;}
+
+  /* ── Sections ── */
+  .sec-head{display:flex; align-items:baseline; gap:.9rem; margin:2.6rem 0 1rem;}
+  .sec-num{font-family:"Noto Serif TC",serif; font-weight:700; font-size:.85rem; color:var(--accent);}
+  .sec-head h2{
+    font-family:"Noto Serif TC",serif; font-weight:700;
+    font-size:1.15rem; letter-spacing:.12em;
+  }
+  .sec-head::after{content:""; flex:1; height:1px; background:var(--line); transform:translateY(-4px);}
+
+  /* ── Rows ── */
+  a.row{
+    display:flex; align-items:center; gap:.95rem;
+    background:var(--card); border:1px solid var(--line); border-radius:8px;
+    padding:.9rem 1.1rem .9rem .9rem; margin-bottom:.6rem;
+    text-decoration:none; color:inherit;
+    box-shadow:0 1px 2px rgba(58,47,29,.05), 0 8px 20px -16px rgba(58,47,29,.25);
+    transition:border-color .2s, transform .2s, box-shadow .2s;
+  }
+  a.row:hover{
+    border-color:var(--accent); transform:translateX(4px);
+    box-shadow:0 2px 4px rgba(58,47,29,.06), 0 14px 30px -16px rgba(154,107,42,.4);
+  }
+  .glyph{
+    flex:0 0 auto; width:38px; height:38px; border-radius:10px;
+    display:flex; align-items:center; justify-content:center;
+    color:var(--accent-deep);
+    background:linear-gradient(145deg, #fefcf7 0%, #f3e7d0 100%);
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,.95),
+      inset 0 -2px 3px rgba(154,107,42,.14),
+      0 2px 6px -2px rgba(58,47,29,.22);
+  }
+  @media (prefers-color-scheme: dark){
+    .glyph{
+      color:var(--accent);
+      background:linear-gradient(145deg, #2f2818 0%, #201a10 100%);
+      box-shadow:inset 0 1px 0 rgba(255,246,225,.08), inset 0 -2px 3px rgba(0,0,0,.4), 0 2px 6px -2px rgba(0,0,0,.5);
+    }
+  }
+  .glyph svg{width:19px; height:19px; stroke:currentColor; fill:none;
+    stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round;}
+  .row-main{flex:1; min-width:0;}
+  .row-main strong{
+    display:block; font-family:"Noto Serif TC",serif; font-weight:700;
+    font-size:.98rem; letter-spacing:.02em; line-height:1.4;
+  }
+  .row-main span{color:var(--sub); font-size:.76rem;}
+  .go{color:var(--accent); font-size:.85rem; flex:0 0 auto; transition:margin .2s;}
+  a.row:hover .go{margin-right:-.2rem;}
+
+  footer{
+    margin-top:2.8rem; padding-top:1.1rem; border-top:1px solid var(--line);
+    color:var(--sub); font-size:.76rem; display:flex; justify-content:space-between; gap:1rem; flex-wrap:wrap;
+  }
+  footer a{color:var(--accent); text-decoration:none;}
 </style>
 </head>
 <body>
 <div class="wrap">
 
-<a class="back" href="../">← 病人衛教版首頁</a>
-<h1 style="margin-top:.8rem">專業版入口</h1>
-<p class="sub">醫護使用的完整工具清單。本頁不從首頁曝光、不被搜尋引擎索引，請自行存書籤。</p>
+<header>
+  <div class="kicker">PRO・醫護專業版</div>
+  <h1>專業工具索引</h1>
+  <div class="rule"></div>
+  <p class="lead">潘湘如醫師的完整工具清單，供醫護使用。本頁不從病人版首頁曝光、不被搜尋引擎索引，請自行存書籤。</p>
+</header>
 
-<h2>門診臨床</h2>
-<a class="row" href="https://philia81301-commits.github.io/osteoporosis-clinic/"><strong>骨質疏鬆門診工具</strong><span>FRAX 風險評估</span></a>
-<a class="row" href="https://philia81301-commits.github.io/HP-clinic/"><strong>幽門螺旋桿菌陽性處置</strong><span>處置流程</span></a>
-<a class="row" href="https://philia81301-commits.github.io/pneumonia-clinic/"><strong>肺炎鏈球菌疫苗（專業版）</strong><span>2026-08-10 新制</span></a>
-<a class="row" href="https://philia81301-commits.github.io/sarcopenia-clinic/"><strong>肌少症篩檢紀錄工具</strong><span>門診・社區收案</span></a>
-<a class="row" href="https://philia81301-commits.github.io/pi-generator/"><strong>入院病歷 PI 產生器</strong><span>住院病歷書寫</span></a>
+<div class="sec-head"><span class="sec-num">01</span><h2>門診臨床</h2></div>
 
-<h2>減重門診</h2>
-<a class="row" href="https://philia81301-commits.github.io/weight-clinic/"><strong>減重門診輸入工具</strong><span>看診輸入</span></a>
-<a class="row" href="https://philia81301-commits.github.io/weight-maintain-clinic/"><strong>減重維持輸入工具</strong><span>維持期紀錄</span></a>
-<a class="row" href="https://philia81301-commits.github.io/weight-clinic-reports/"><strong>減重門診月度分析報告</strong><span>成效統計索引</span></a>
+<a class="row" href="https://philia81301-commits.github.io/osteoporosis-clinic/">
+  <span class="glyph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 10c.7-.7 1.69 0 2.5 0a2.5 2.5 0 1 0 0-5 .5.5 0 0 1-.5-.5 2.5 2.5 0 1 0-5 0c0 .81.7 1.8 0 2.5l-7 7c-.7.7-1.69 0-2.5 0a2.5 2.5 0 0 0 0 5c.28 0 .5.22.5.5a2.5 2.5 0 1 0 5 0c0-.81-.7-1.8 0-2.5Z"/></svg></span>
+  <span class="row-main"><strong>骨質疏鬆門診工具</strong><span>FRAX 風險評估・藥物選擇・衛教</span></span>
+  <span class="go">→</span>
+</a>
+<a class="row" href="https://philia81301-commits.github.io/HP-clinic/">
+  <span class="glyph"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="8.5" width="13" height="6.6" rx="3.3" transform="rotate(-22 11.5 11.8)"/><path d="M18.6 6.2c1.1-.3 1.7-1.1 1.7-2.2"/><path d="M20 9.4c1.1.2 1.8.9 2.2 1.9"/><path d="M3.6 16.8c-.9.5-1.3 1.3-1.3 2.4"/></svg></span>
+  <span class="row-main"><strong>幽門螺旋桿菌陽性處置</strong><span>診間決策工具・衛教單張・圖卡</span></span>
+  <span class="go">→</span>
+</a>
+<a class="row" href="https://philia81301-commits.github.io/pneumonia-clinic/">
+  <span class="glyph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m18 2 4 4"/><path d="m17 7 3-3"/><path d="M19 9 8.7 19.3c-1 1-2.5 1-3.4 0l-.6-.6c-1-1-1-2.5 0-3.4L15 5"/><path d="m9 11 4 4"/><path d="m5 19-3 3"/><path d="m14 4 6 6"/></svg></span>
+  <span class="row-main"><strong>肺炎鏈球菌疫苗（專業版）</strong><span>2026-08-10 新制接種建議</span></span>
+  <span class="go">→</span>
+</a>
+<a class="row" href="https://philia81301-commits.github.io/sarcopenia-clinic/">
+  <span class="glyph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.4 14.4 9.6 9.6"/><path d="M18.657 21.485a2 2 0 1 1-2.829-2.828l-1.767 1.768a2 2 0 1 1-2.829-2.829l6.364-6.364a2 2 0 1 1 2.829 2.829l-1.768 1.767a2 2 0 1 1 2.828 2.829z"/><path d="m21.5 21.5-1.4-1.4"/><path d="M3.9 3.9 2.5 2.5"/><path d="M6.404 12.768a2 2 0 1 1-2.829-2.829l1.768-1.767a2 2 0 1 1 2.828-2.829l6.364 6.364a2 2 0 1 1-2.829 2.829l-1.767 1.768a2 2 0 1 1-2.829-2.828z"/></svg></span>
+  <span class="row-main"><strong>肌少症篩檢紀錄工具</strong><span>門診・社區收案</span></span>
+  <span class="go">→</span>
+</a>
+<a class="row" href="https://philia81301-commits.github.io/pi-generator/">
+  <span class="glyph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.5 22H18a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v9.5"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M13.378 15.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z"/></svg></span>
+  <span class="row-main"><strong>入院病歷 PI 產生器</strong><span>住院病歷 Present Illness 書寫</span></span>
+  <span class="go">→</span>
+</a>
 
-<h2>教學與演講</h2>
-<a class="row" href="../ai-teaching/"><strong>AI Agent 醫療職場入門</strong><span>教材與下載</span></a>
-<a class="row" href="https://philia81301-commits.github.io/obesity-society-ai-talk/slides/"><strong>人工智慧在肥胖治療運用的新發展</strong><span>肥胖學會演講</span></a>
+<div class="sec-head"><span class="sec-num">02</span><h2>減重門診</h2></div>
 
-<footer>© 2026 潘湘如醫師｜家醫科</footer>
+<a class="row" href="https://philia81301-commits.github.io/weight-clinic/">
+  <span class="glyph"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></svg></span>
+  <span class="row-main"><strong>減重門診輸入工具</strong><span>看診資料輸入</span></span>
+  <span class="go">→</span>
+</a>
+<a class="row" href="https://philia81301-commits.github.io/weight-maintain-clinic/">
+  <span class="glyph"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="3"/><path d="M6.5 8a2 2 0 0 0-1.905 1.46L2.1 18.5A2 2 0 0 0 4 21h16a2 2 0 0 0 1.925-2.54L19.4 9.5A2 2 0 0 0 17.48 8Z"/></svg></span>
+  <span class="row-main"><strong>減重維持輸入工具</strong><span>維持期紀錄</span></span>
+  <span class="go">→</span>
+</a>
+<a class="row" href="https://philia81301-commits.github.io/weight-clinic-reports/">
+  <span class="glyph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg></span>
+  <span class="row-main"><strong>減重門診月度分析報告</strong><span>成效統計索引</span></span>
+  <span class="go">→</span>
+</a>
+
+<div class="sec-head"><span class="sec-num">03</span><h2>教學與演講</h2></div>
+
+<a class="row" href="../ai-teaching/">
+  <span class="glyph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg></span>
+  <span class="row-main"><strong>AI Agent 醫療職場入門</strong><span>教材下載・線上閱讀</span></span>
+  <span class="go">→</span>
+</a>
+<a class="row" href="https://philia81301-commits.github.io/obesity-society-ai-talk/slides/">
+  <span class="glyph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h20"/><path d="M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3"/><path d="m7 21 5-5 5 5"/></svg></span>
+  <span class="row-main"><strong>人工智慧在肥胖治療運用的新發展</strong><span>肥胖學會演講簡報</span></span>
+  <span class="go">→</span>
+</a>
+
+<footer>
+  <span>© 2026 潘湘如醫師｜家醫科</span>
+  <span><a href="../qr/">QR 總表</a>・<a href="../">病人衛教版</a></span>
+</footer>
 
 </div>
 </body>
