@@ -4,26 +4,30 @@
 
 ## ⏯️ 目前做到哪
 
-2026-08-22 下架兩張臨床輸入工具卡片（weight-clinic、weight-maintain-clinic——判定不適合公開展示，
-僅移除入口，工具本身未動），並 rebase 合併了另一個 session 上架的「GLP-1 減重衛教」新卡。
-現況：首頁 11 張卡片、qr/ 總表 12 格，已上線驗證。
+2026-08-24 完成「雙軌化」：首頁改為**純病人衛教視角**（6 卡：GLP-1 衛教、減重大冒險、
+幽門衛教單張、骨鬆衛教單張、肺鏈衛教單張、肌少症小測驗），專業工具集中到 **/pro**
+（noindex、與病人版互相獨立、無互通連結——僅 pro 頁尾可回病人版）。
+另完成：診間 QR 海報（設計畫布 A/B 兩案＋B 案 A3@300DPI 印刷檔）、
+HP 衛教圖卡 pptx 轉 PDF（11 頁）。
 
 ## 🚦 目前狀態
 
-網站完整可運行，無做到一半的項目。工作樹乾淨、與遠端同步。
+網站完整可運行、已驗證上線。工作樹乾淨、與遠端同步。
 
 ## ➡️ 下一步
 
-1. 無待辦；新工具上架照 README.md（首頁卡片＋qr/ 總表都要加）
-2. （可選）399麵包坊品牌素材可在畫布上繼續微調（連結見 agents.md）
+1. **GLP-1 衛教簡單版**（使用者指定待辦）：現行 obesity-education-clinic 對民眾太複雜，
+   要重做簡單版；完成後把首頁 GLP-1 卡片連結換過去
+2. 新工具上架規則：衛教類 → 首頁＋qr/；專業類 → pro/
 
 ## ⚠️ 注意事項
 
-- **已下架項目不要再上架**：weight-clinic、weight-maintain-clinic（見 agents.md 路線圖）
-- **多 session 協作**：push 被拒先 `git pull --rebase` 再推（本日實際發生過）
-- GitHub Pages 瀏覽器端有最長 10 分鐘快取，沒看到更新先 Ctrl+F5
-- 視覺定稿與素材出處見 agents.md；教材線上閱讀版由 md 轉出，教材更新時要重轉
+- **首頁只放病人衛教**、**/pro 與病人版維持獨立**（皆為使用者明確決策，別破壞）
+- 已下架不再上首頁：weight-clinic、weight-maintain-clinic（在 /pro 有列）
+- 多 session 協作：push 被拒先 `git pull --rebase` 再推
+- 海報印刷檔在 `C:\Users\phili\OneDrive\文件\診間QR海報\`；設計畫布連結見 Obsidian／對話紀錄
+- Pages 瀏覽器快取最長 10 分鐘，Ctrl+F5
 
 ## 🕐 最後更新
 
-2026-08-22｜Claude Code @ 使用者主力筆電｜Git push：✅ 已推
+2026-08-24｜Claude Code @ 使用者主力筆電｜Git push：✅ 已推
