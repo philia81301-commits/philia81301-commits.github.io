@@ -9,8 +9,9 @@
 （noindex、與病人版互相獨立、無互通連結——僅 pro 頁尾可回病人版）。
 另完成：診間 QR 海報（設計畫布 A/B 兩案＋B 案 A3@300DPI 印刷檔）、
 HP 衛教圖卡 pptx 轉 PDF（11 頁）。
-2026-08-24（稍晚）：首頁與 QR 總表上架**健康體重管理（民眾版）**
-（healthy-weight-public，七章指南＋BMI/腰圍自評；衛教類→首頁＋qr/ 規則）。
+2026-08-24（稍晚）：首頁與 QR 總表陸續上架**肌少症怎麼吃、怎麼練**（sarcopenia-clinic/education.html）
+與**健康體重管理（民眾版）**（healthy-weight-public，七章指南＋BMI/腰圍自評）。
+現況：首頁 **8 張衛教卡片**、QR 總表 9 格。
 
 ## 🚦 目前狀態
 
